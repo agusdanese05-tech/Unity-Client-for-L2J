@@ -1,0 +1,17 @@
+name: Android Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Mostrar archivos
+        run: |
+          echo "Proyecto descargado correctamente"
+          ls -la
