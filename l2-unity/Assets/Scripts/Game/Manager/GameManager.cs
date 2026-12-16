@@ -66,6 +66,20 @@ public class GameManager : MonoBehaviour {
             return;
         }
 
+        LoginClient login = FindFirstObjectByType<LoginClient>(FindObjectsInactive.Include);
+        GameClient game = FindFirstObjectByType<GameClient>(FindObjectsInactive.Include);
+
+        if (login == null && game == null) {
+            GameObject networkingPrefab = Resources.Load<GameObject>("Prefab/Networking");
+            if (networkingPrefab == null) {
+                Debug.LogError("[STARTUP] ERROR: no se encontró Resources/Prefab/Networking.prefab");
+                return;
+            }
+
+            Instantiate(networkingPrefab);
+            Debug.LogError("[STARTUP] Networking.prefab instanciado");
+        }
+
         if (FindFirstObjectByType<AppLifetimeScope>() == null)
             gameObject.AddComponent<AppLifetimeScope>();
     }
