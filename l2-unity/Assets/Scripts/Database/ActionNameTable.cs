@@ -41,7 +41,7 @@ public class ActionNameTable
     private void ReadActions()
     {
         _actions = new Dictionary<int, ActionData>();
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta/ActionName_Classic-eu.txt");
+        string dataPath = StreamingAssetsLoader.GetPath("ActionName_Classic-eu.txt");
         if (!File.Exists(dataPath))
         {
             // Debug.LogWarning("File not found: " + dataPath);

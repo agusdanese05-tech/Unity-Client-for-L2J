@@ -78,7 +78,7 @@ public sealed class WeaponShotTable
 
     void Load()
     {
-        string path = Path.Combine(Application.streamingAssetsPath, RelativePath);
+        string path = StreamingAssetsLoader.GetPath(RelativePath.Replace("Data/Meta/", ""));
         if (!File.Exists(path))
         {
             // Debug.LogWarning("WeaponShotTable: file not found: " + path);

@@ -38,7 +38,7 @@ public class WeapongrpTable {
     private void ReadWeaponGrpDat() {
         _weaponGrps = new Dictionary<int, Weapongrp>();
 
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta/Weapongrp_Classic.txt");
+        string dataPath = StreamingAssetsLoader.GetPath("Weapongrp_Classic.txt");
         if (!File.Exists(dataPath)) {
             // Debug.LogWarning("File not found: " + dataPath);
             return;
@@ -159,7 +159,7 @@ public class WeapongrpTable {
     public void ReadWeaponInterlude()
     {
         //_actionsInterlude = new Dictionary<int, ActionData>();
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta/Weapongrp_interlude.txt");
+        string dataPath = StreamingAssetsLoader.GetPath("Weapongrp_interlude.txt");
 
         using (StreamReader reader = new StreamReader(dataPath))
         {

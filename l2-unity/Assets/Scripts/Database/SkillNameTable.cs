@@ -47,7 +47,7 @@ public class SkillNameTable
     private void ReadActions()
     {
        
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta/SkillName_Classic-eu.txt");
+        string dataPath = StreamingAssetsLoader.GetPath("SkillName_Classic-eu.txt");
 
         if (!File.Exists(dataPath))
         {
@@ -138,7 +138,7 @@ public class SkillNameTable
 
     public void ReadNameInterlude()
     {
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta/Skillname_interlude-e.txt");
+        string dataPath = StreamingAssetsLoader.GetPath("Skillname_interlude-e.txt");
 
         using (StreamReader reader = new StreamReader(dataPath))
         {

@@ -44,7 +44,7 @@ public sealed class PawnAnimDataTable
         _records.Clear();
         ValueCount = 0;
 
-        string dataPath = Path.Combine(Application.streamingAssetsPath, RelativePath);
+        string dataPath = StreamingAssetsLoader.GetPath(RelativePath.Replace("Data/Meta/", ""));
         if (!File.Exists(dataPath))
         {
             Debug.LogWarning("[L2PAWN_DATA] File not found: " + dataPath);

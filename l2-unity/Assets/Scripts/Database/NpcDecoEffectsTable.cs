@@ -27,7 +27,7 @@ public class NpcDecoEffectsTable
             return;
 
         _byNpcId = new Dictionary<int, NpcDecoEffect>();
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta/Npc_deco_effects.csv");
+        string dataPath = StreamingAssetsLoader.GetPath("Npc_deco_effects.csv");
         if (!File.Exists(dataPath))
         {
             // Debug.LogWarning("File not found: " + dataPath);

@@ -109,7 +109,7 @@ public abstract class L2Window : MonoBehaviour
         }
         catch (Exception ex)
         {
-            // Debug.LogException(ex);
+            Debug.LogException(ex);
         }
  
     }
@@ -212,7 +212,7 @@ public abstract class L2Window : MonoBehaviour
         }
         catch (Exception ex)
         {
-            // Debug.LogException(ex);
+            Debug.LogException(ex);
         }
 
     }
@@ -232,7 +232,7 @@ public abstract class L2Window : MonoBehaviour
         }
         catch (Exception ex)
         {
-            // Debug.LogException(ex);
+            Debug.LogException(ex);
         }
 
     }

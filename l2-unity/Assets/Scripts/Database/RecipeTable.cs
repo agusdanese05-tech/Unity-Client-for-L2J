@@ -50,7 +50,7 @@ public class RecipeTable
     {
         try
         {
-            string dataPathE = Path.Combine(Application.streamingAssetsPath, "Data/Meta/Recipe-c_interlude.txt");
+            string dataPathE = StreamingAssetsLoader.GetPath("Recipe-c_interlude.txt");
             ReadRecipeInterlude(dataPathE);
         }
         catch (Exception ex)

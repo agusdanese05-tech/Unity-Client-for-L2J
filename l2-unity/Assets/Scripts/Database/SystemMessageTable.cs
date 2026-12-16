@@ -23,7 +23,7 @@ public class SystemMessageTable {
 
     private void ReadDatFile() {
         _systemMessages = new Dictionary<int, SystemMessageDat>();
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta/SystemMsg_Classic-eu.txt");
+        string dataPath = StreamingAssetsLoader.GetPath("SystemMsg_Classic-eu.txt");
         if (!File.Exists(dataPath)) {
             // Debug.LogWarning("File not found: " + dataPath);
             return;

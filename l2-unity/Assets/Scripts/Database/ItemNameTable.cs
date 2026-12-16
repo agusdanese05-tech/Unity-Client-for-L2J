@@ -30,7 +30,7 @@ public class ItemNameTable {
 
     private void ReadItemNameDat() {
         _itemNames = new Dictionary<int, ItemName>();
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta/ItemName_Classic-eu.txt");
+        string dataPath = StreamingAssetsLoader.GetPath("ItemName_Classic-eu.txt");
         if (!File.Exists(dataPath)) {
             // Debug.LogWarning("File not found: " + dataPath);
             return;
@@ -100,7 +100,7 @@ public class ItemNameTable {
     public void ReadItemNameInterlude()
     {
         //_actionsInterlude = new Dictionary<int, ActionData>();
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta/Itemname-e_interlude.txt");
+        string dataPath = StreamingAssetsLoader.GetPath("Itemname-e_interlude.txt");
 
         try
         {

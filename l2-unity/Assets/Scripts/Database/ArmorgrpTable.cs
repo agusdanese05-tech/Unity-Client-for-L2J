@@ -35,7 +35,7 @@ public class ArmorgrpTable {
 
     private void ReadArmorGrpDat() {
         _armorgrps = new Dictionary<int, Armorgrp>();
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta/Armorgrp_Classic.txt");
+        string dataPath = StreamingAssetsLoader.GetPath("Armorgrp_Classic.txt");
         if (!File.Exists(dataPath)) {
             // Debug.LogWarning("File not found: " + dataPath);
             return;
@@ -148,7 +148,7 @@ public class ArmorgrpTable {
     public void ReadArmorInterlude()
     {
         //_actionsInterlude = new Dictionary<int, ActionData>();
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta/Armorgrp_interlude.txt");
+        string dataPath = StreamingAssetsLoader.GetPath("Armorgrp_interlude.txt");
 
         using (StreamReader reader = new StreamReader(dataPath))
         {

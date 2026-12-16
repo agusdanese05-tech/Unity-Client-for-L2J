@@ -34,7 +34,7 @@ public static class L2HazeLut
             return;
 
         _triedLoad = true;
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta", MetaFileName);
+        string dataPath = StreamingAssetsLoader.GetPath(MetaFileName);
         if (!File.Exists(dataPath))
         {
             // Debug.LogWarning("[L2HazeLut] File not found: " + dataPath);

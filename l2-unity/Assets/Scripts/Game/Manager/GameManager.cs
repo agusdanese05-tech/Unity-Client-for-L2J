@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
@@ -84,28 +85,37 @@ public class GameManager : MonoBehaviour {
             gameObject.AddComponent<AppLifetimeScope>();
     }
 
-    private void Start() {
-        Debug.LogError("[STARTUP] GameManager.Start iniciado");
-        try {
-            Debug.LogError("[STARTUP] Comenzando LoadTables");
-            LoadTables();
-            Debug.LogError("[STARTUP] LoadTables completado");
-        }
-        catch (System.Exception ex) {
-            Debug.LogError("[STARTUP] ERROR durante LoadTables: " + ex);
-            return;
-        }
+    private IEnumerator Start() {
+    Debug.LogError("[STARTUP] GameManager.Start iniciado");
 
-        try {
-            Debug.LogError("[STARTUP] Comenzando Scenes.LoadMenu");
-            Scenes.LoadMenu();
-            Debug.LogError("[STARTUP] Scenes.LoadMenu ejecutado");
-        }
-        catch (System.Exception ex) {
-            Debug.LogError("[STARTUP] ERROR durante LoadMenu: " + ex);
-        }
+    bool dataReady = false;
+    Debug.LogError("[STARTUP] Preparando archivos de StreamingAssets");
+    yield return StreamingAssetsLoader.Prepare(success => dataReady = success);
+
+    if (!dataReady) {
+        Debug.LogError("[STARTUP] ERROR: no se pudieron preparar los archivos de datos");
+        yield break;
     }
 
+    try {
+        Debug.LogError("[STARTUP] Comenzando LoadTables");
+        LoadTables();
+        Debug.LogError("[STARTUP] LoadTables completado");
+    }
+    catch (System.Exception ex) {
+        Debug.LogError("[STARTUP] ERROR durante LoadTables: " + ex);
+        yield break;
+    }
+
+    try {
+        Debug.LogError("[STARTUP] Comenzando Scenes.LoadMenu");
+        Scenes.LoadMenu();
+        Debug.LogError("[STARTUP] Scenes.LoadMenu ejecutado");
+    }
+    catch (System.Exception ex) {
+        Debug.LogError("[STARTUP] ERROR durante LoadMenu: " + ex);
+    }
+}
     private static T Table<T>(T injected, T fallback) where T : class
     {
         return injected != null ? injected : fallback;

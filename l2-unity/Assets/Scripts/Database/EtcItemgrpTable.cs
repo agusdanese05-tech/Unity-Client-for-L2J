@@ -35,7 +35,7 @@ public class EtcItemgrpTable {
 
     private void ReadEtcItemGrpDat() {
         _etcItemGrps = new Dictionary<int, EtcItemgrp>();
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta/EtcItemgrp_Classic.txt");
+        string dataPath = StreamingAssetsLoader.GetPath("EtcItemgrp_Classic.txt");
         if (!File.Exists(dataPath)) {
             // Debug.LogWarning("File not found: " + dataPath);
             return;
@@ -104,7 +104,7 @@ public class EtcItemgrpTable {
 
     public void ReadEtcItemInterlude()
     {
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta/EtcItemgrp_interlude.txt");
+        string dataPath = StreamingAssetsLoader.GetPath("EtcItemgrp_interlude.txt");
         if (!File.Exists(dataPath))
         {
             // Debug.LogWarning("File not found: " + dataPath);

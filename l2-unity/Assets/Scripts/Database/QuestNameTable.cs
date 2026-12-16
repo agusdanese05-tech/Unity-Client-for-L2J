@@ -75,8 +75,8 @@ public class QuestNameTable
     {
         try
         {
-            string dataPathE = Path.Combine(Application.streamingAssetsPath, "Data/Meta/Questname-e_interlude.txt");
-            //string dataPathR = Path.Combine(Application.streamingAssetsPath, "Data/Meta/Questname-r_interlude.txt");
+            string dataPathE = StreamingAssetsLoader.GetPath("Questname-e_interlude.txt");
+            //string dataPathR = StreamingAssetsLoader.GetPath("Questname-r_interlude.txt");
             ReadQuestNameInterlude(dataPathE);
             //ReadArmorInterlude(dataPathR);
             //DebugPrint();

@@ -47,7 +47,7 @@ public static class L2CelestialLut
             return;
 
         _triedLoad = true;
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta", MetaFileName);
+        string dataPath = StreamingAssetsLoader.GetPath(MetaFileName);
         if (!File.Exists(dataPath))
         {
             // Debug.LogWarning("[L2CelestialLut] File not found: " + dataPath);

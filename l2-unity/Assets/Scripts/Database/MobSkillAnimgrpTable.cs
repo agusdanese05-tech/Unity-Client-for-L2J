@@ -22,9 +22,7 @@ public sealed class MobSkillAnimgrpTable
     {
         _sequences.Clear();
 
-        string dataPath = Path.Combine(
-            Application.streamingAssetsPath,
-            "Data/Meta/MobSkillAnimgrp_Interlude.txt");
+        string dataPath = StreamingAssetsLoader.GetPath("MobSkillAnimgrp_Interlude.txt");
         if (!File.Exists(dataPath))
         {
             // Debug.LogWarning("File not found: " + dataPath);

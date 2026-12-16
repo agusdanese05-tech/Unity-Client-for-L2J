@@ -25,7 +25,7 @@ public class NpcNameTable {
 
     private void ReadNpcgrps() {
         _npcNames = new Dictionary<int, NpcName>();
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta/NpcName_Classic-eu.txt");
+        string dataPath = StreamingAssetsLoader.GetPath("NpcName_Classic-eu.txt");
         if (!File.Exists(dataPath)) {
             // Debug.LogWarning("File not found: " + dataPath);
             return;

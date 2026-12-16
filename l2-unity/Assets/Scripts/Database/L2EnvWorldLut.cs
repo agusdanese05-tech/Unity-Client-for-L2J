@@ -96,7 +96,7 @@ public static class L2EnvWorldLut
             return;
 
         _triedLoad = true;
-        string sweepPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta", SweepLutFileName);
+        string sweepPath = StreamingAssetsLoader.GetPath(SweepLutFileName);
         if (File.Exists(sweepPath))
         {
             LoadSweepCsv(File.ReadAllText(sweepPath));
@@ -108,7 +108,7 @@ public static class L2EnvWorldLut
             }
         }
 
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta", MetaFileName);
+        string dataPath = StreamingAssetsLoader.GetPath(MetaFileName);
         if (!File.Exists(dataPath))
         {
             // Debug.LogWarning("[L2EnvWorldLut] File not found: " + dataPath);
@@ -123,7 +123,7 @@ public static class L2EnvWorldLut
     static void LoadIntensityLut()
     {
         TerrainIntensity.Clear();
-        string path = Path.Combine(Application.streamingAssetsPath, "Data/Meta", IntensityLutFileName);
+        string path = StreamingAssetsLoader.GetPath(IntensityLutFileName);
         if (!File.Exists(path))
         {
             // Debug.LogWarning("[L2EnvWorldLut] Intensity LUT missing (" + IntensityLutFileName + "), using I=" + DefaultTerrainIntensity01.ToString("0.###"));
@@ -822,7 +822,7 @@ public static class L2EnvWorldLut
             return;
         _gridTried = true;
         string fileName = UseStoredClientIntensityGrid ? StoredIntensityGridFileName : IntensityGridFileName;
-        string path = Path.Combine(Application.streamingAssetsPath, "Data/Meta", fileName);
+        string path = StreamingAssetsLoader.GetPath(fileName);
         if (!File.Exists(path))
         {
             // Debug.LogWarning("[L2EnvWorldLut] Intensity grid missing (" + fileName + ")");
@@ -875,7 +875,7 @@ public static class L2EnvWorldLut
     static bool ReadIntensityGrid(string fileName, List<IntensitySlice> destination)
     {
         destination.Clear();
-        string path = Path.Combine(Application.streamingAssetsPath, "Data/Meta", fileName);
+        string path = StreamingAssetsLoader.GetPath(fileName);
         if (!File.Exists(path))
         {
             // Debug.LogWarning("[L2EnvWorldLut] Intensity grid missing (" + fileName + ")");

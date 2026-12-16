@@ -29,7 +29,7 @@ public class SysStringTable
     private void ReadActions()
     {
         _strings = new Dictionary<int, SysStringData>();
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta/SysString_Classic-eu.txt");
+        string dataPath = StreamingAssetsLoader.GetPath("SysString_Classic-eu.txt");
         if (!File.Exists(dataPath))
         {
             // Debug.LogWarning("File not found: " + dataPath);

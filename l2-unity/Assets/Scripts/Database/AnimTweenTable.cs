@@ -50,7 +50,7 @@ public sealed class AnimTweenTable
         _rateByMeshSequence.Clear();
         _rateBySequence.Clear();
 
-        string dataPath = Path.Combine(Application.streamingAssetsPath, RelativePath);
+        string dataPath = StreamingAssetsLoader.GetPath(RelativePath.Replace("Data/Meta/", ""));
         if (!File.Exists(dataPath))
         {
             // Debug.LogWarning("File not found: " + dataPath);

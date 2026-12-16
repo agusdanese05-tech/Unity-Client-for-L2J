@@ -59,7 +59,7 @@ public class SkillgrpTable
     private void ReadActions()
     {
         
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta/Skillgrp_Classic.txt");
+        string dataPath = StreamingAssetsLoader.GetPath("Skillgrp_Classic.txt");
         if (!File.Exists(dataPath))
         {
             // Debug.LogWarning("File not found: " + dataPath);
@@ -218,7 +218,7 @@ public class SkillgrpTable
     public void ReadAnimationCombo_Classic()
     {
         //_actionsInterlude = new Dictionary<int, ActionData>();
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta/AnimationCombo_Classic.txt");
+        string dataPath = StreamingAssetsLoader.GetPath("AnimationCombo_Classic.txt");
 
         if (!File.Exists(dataPath))
         {

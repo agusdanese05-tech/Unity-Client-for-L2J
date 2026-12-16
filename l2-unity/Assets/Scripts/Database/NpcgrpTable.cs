@@ -34,7 +34,7 @@ public class NpcgrpTable {
 
     private void ReadNpcgrps() {
         _npcgrps = new Dictionary<int, Npcgrp>();
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta/Npcgrp_Classic.txt");
+        string dataPath = StreamingAssetsLoader.GetPath("Npcgrp_Classic.txt");
         if (!File.Exists(dataPath)) {
             // Debug.LogWarning("File not found: " + dataPath);
             return;

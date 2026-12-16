@@ -43,7 +43,7 @@ public sealed class EnterEventTable
     {
         _rows.Clear();
 
-        string dataPath = Path.Combine(Application.streamingAssetsPath, RelativePath);
+        string dataPath = StreamingAssetsLoader.GetPath(RelativePath.Replace("Data/Meta/", ""));
         if (!File.Exists(dataPath))
             return;
 

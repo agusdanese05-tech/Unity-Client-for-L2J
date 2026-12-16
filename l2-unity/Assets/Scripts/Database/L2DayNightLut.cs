@@ -48,7 +48,7 @@ public static class L2DayNightLut
             return;
 
         _triedLoad = true;
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta", MetaFileName);
+        string dataPath = StreamingAssetsLoader.GetPath(MetaFileName);
         if (!File.Exists(dataPath))
         {
             // Debug.LogWarning("[L2DayNightLut] File not found: " + dataPath + " — using DayNightCycle fallback colors.");
