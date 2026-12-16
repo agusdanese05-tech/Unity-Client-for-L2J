@@ -25,7 +25,7 @@ public class LogongrpTable {
 
     private void Readgrps() {
         LogonGrps = new List<Logongrp>();
-        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta/Logongrp.txt");
+        string dataPath = Path.Combine(Application.streamingAssetsPath, "Data/Meta/logongrp.txt");
         if (!File.Exists(dataPath)) {
             // Debug.LogWarning("File not found: " + dataPath);
             return;

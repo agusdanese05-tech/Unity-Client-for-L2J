@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
 
@@ -71,8 +71,25 @@ public class GameManager : MonoBehaviour {
     }
 
     private void Start() {
-        LoadTables();
-        Scenes.LoadMenu(); 
+        Debug.LogError("[STARTUP] GameManager.Start iniciado");
+        try {
+            Debug.LogError("[STARTUP] Comenzando LoadTables");
+            LoadTables();
+            Debug.LogError("[STARTUP] LoadTables completado");
+        }
+        catch (System.Exception ex) {
+            Debug.LogError("[STARTUP] ERROR durante LoadTables: " + ex);
+            return;
+        }
+
+        try {
+            Debug.LogError("[STARTUP] Comenzando Scenes.LoadMenu");
+            Scenes.LoadMenu();
+            Debug.LogError("[STARTUP] Scenes.LoadMenu ejecutado");
+        }
+        catch (System.Exception ex) {
+            Debug.LogError("[STARTUP] ERROR durante LoadMenu: " + ex);
+        }
     }
 
     private static T Table<T>(T injected, T fallback) where T : class
