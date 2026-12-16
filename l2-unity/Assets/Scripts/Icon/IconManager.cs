@@ -113,7 +113,7 @@ public class IconManager
             string iconName = $"{coolTimeName}{i}";
             Texture2D icon = LoadTextureByName(iconName , cooldownPath);
 
-            if(icon.name == "NOIMAGE")
+            if (icon == null || icon.name == "NOIMAGE")
             {
                 continue;
             }
@@ -258,7 +258,7 @@ public class IconManager
 
     private Texture2D GetNoImageIcon()
     {
-        return Resources.Load<Texture2D>(_iconFolder + "\\" + "NOIMAGE");
+        return Resources.Load<Texture2D>("Data/UI/Window/Inventory/demo_image_row/NOIMAGE");
     }
 
     private string CleanIconName(string name) => name?.Replace("icon.", "") ?? "";
