@@ -21,58 +21,68 @@ public abstract class L2UI : MonoBehaviour
 
 
     private bool _uiDocumentErrorLogged;
-    private bool _uiRootLogged;
-    private bool _uiLoadErrorLogged;
+    private bool _uiLoadExceptionLogged;
 
     protected virtual void Update()
     {
-        if (_rootElement == null)
+        UIDocument document = GetComponent<UIDocument>();
+
+        if (document == null)
         {
-            UIDocument document = GetComponent<UIDocument>();
-
-            if (document == null)
+            if (!_uiDocumentErrorLogged)
             {
-                if (!_uiDocumentErrorLogged)
-                {
-                    Debug.LogError("[UI-DIAG] No se encontró UIDocument en " + gameObject.name);
-                    _uiDocumentErrorLogged = true;
-                }
-                return;
+                Debug.LogError("[UI] No se encontró UIDocument en " + gameObject.name);
+                _uiDocumentErrorLogged = true;
             }
-
-            _rootElement = document.rootVisualElement;
-
-            if (_rootElement != null && !_uiRootLogged)
-            {
-                Debug.LogError("[UI-DIAG] Root encontrado en " + gameObject.name +
-                    " | panel=" + (_rootElement.panel != null) +
-                    " | width=" + _rootElement.resolvedStyle.width +
-                    " | height=" + _rootElement.resolvedStyle.height);
-                _uiRootLogged = true;
-            }
+            return;
         }
 
-        if (_rootElement != null && !_uiLoaded)
-        {
-            float width = _rootElement.resolvedStyle.width;
+        VisualElement root = document.rootVisualElement;
 
-            if (!float.IsNaN(width) && width > 0)
+        if (root == null)
+            return;
+
+        _rootElement = root;
+
+        if (!_uiLoaded)
+        {
+            // Esperar hasta que UI Toolkit conecte el documento a su panel.
+            if (root.panel == null)
+                return;
+
+            float width = root.resolvedStyle.width;
+            float height = root.resolvedStyle.height;
+
+            if (float.IsNaN(width) || float.IsNaN(height) ||
+                float.IsInfinity(width) || float.IsInfinity(height) ||
+                width <= 0 || height <= 0)
+                return;
+
+            try
             {
-                Debug.LogError("[UI-DIAG] Ejecutando LoadUI en " + gameObject.name);
+                Debug.LogError("[UI] Inicializando interfaz: " +
+                    gameObject.name + " (" + width + "x" + height + ")");
+
                 LoadUI();
                 _uiLoaded = true;
-                Debug.LogError("[UI-DIAG] LoadUI completado en " + gameObject.name);
+
+                Debug.LogError("[UI] Interfaz inicializada correctamente: " +
+                    gameObject.name);
             }
-            else if (!_uiLoadErrorLogged)
+            catch (System.Exception ex)
             {
-                Debug.LogError("[UI-DIAG] Root sin tamaño válido en " + gameObject.name +
-                    " | width=" + width +
-                    " | panel=" + (_rootElement.panel != null));
-                _uiLoadErrorLogged = true;
+                if (!_uiLoadExceptionLogged)
+                {
+                    Debug.LogError("[UI] Error al construir la interfaz: " +
+                        gameObject.name);
+                    Debug.LogException(ex, this);
+                    _uiLoadExceptionLogged = true;
+                }
             }
         }
 
-        if (_uiLoaded && _rootElement != null)
+        if (_uiLoaded && _rootElement != null &&
+            _rootElement.focusController != null)
         {
             _focusedElement = _rootElement.focusController.focusedElement;
         }
