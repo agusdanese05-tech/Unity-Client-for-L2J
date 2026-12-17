@@ -121,37 +121,46 @@ public class GameManager : MonoBehaviour {
         return injected != null ? injected : fallback;
     }
 
-    private void LoadTables() {
+    private void LoadTables()
+    {
+        void Step(string name, System.Action action)
+        {
+            Debug.LogError("[TABLES] INICIO: " + name);
+            action();
+            Debug.LogError("[TABLES] FIN: " + name);
+        }
+
         ItemTable items = Table(_items, ItemTable.Instance);
-        items.Initialize();
-        Table(_itemNames, ItemNameTable.Instance).Initialize();
-        Table(_itemStats, ItemStatDataTable.Instance).Initialize();
-        Table(_armorGrps, ArmorgrpTable.Instance).Initialize();
-        Table(_etcItemGrps, EtcItemgrpTable.Instance).Initialize();
-        Table(_weaponGrps, WeapongrpTable.Instance).Initialize();
-        items.CacheItems();
+        Step("ItemTable", () => items.Initialize());
+        Step("ItemNameTable", () => Table(_itemNames, ItemNameTable.Instance).Initialize());
+        Step("ItemStatDataTable", () => Table(_itemStats, ItemStatDataTable.Instance).Initialize());
+        Step("ArmorgrpTable", () => Table(_armorGrps, ArmorgrpTable.Instance).Initialize());
+        Step("EtcItemgrpTable", () => Table(_etcItemGrps, EtcItemgrpTable.Instance).Initialize());
+        Step("WeapongrpTable", () => Table(_weaponGrps, WeapongrpTable.Instance).Initialize());
+        Step("CacheItems", () => items.CacheItems());
+
         NpcDecoEffectsTable decoEffects = Table(_npcDecoEffects, NpcDecoEffectsTable.Instance);
-        decoEffects.Initialize();
-        Table(_npcGrps, NpcgrpTable.Instance).Initialize(decoEffects);
-        Table(_questNames, QuestNameTable.Instance).Initialize();
-        Table(_recipes, RecipeTable.Instance).Initialize();
-        Table(_npcNames, NpcNameTable.Instance).Initialize();
-        Table(_actionNames, ActionNameTable.Instance).Initialize();
-        Table(_animLengths, AnimLeghtTable.Instance).Initialize();
-        Table(_sysStrings, SysStringTable.Instance).Initialize();
-        Table(_skillNames, SkillNameTable.Instance).Initialize();
-        Table(_skillGrps, SkillgrpTable.Instance).Initialize();
-        Table(_mobSkillAnimGrps, MobSkillAnimgrpTable.Instance).Initialize();
-        Table(_animTweens, AnimTweenTable.Instance).Initialize();
-        Table(_pawnAnimData, PawnAnimDataTable.Instance).Initialize();
-        Table(_enterEvents, EnterEventTable.Instance).Initialize();
-        Table(_models, ModelTable.Instance).Initialize();
-        Table(_logonGrps, LogongrpTable.Instance).Initialize();
-        Table(_systemMessages, SystemMessageTable.Instance).Initialize();
-        IconManager.Instance.Initialize();
-        IconManager.Instance.CacheIcons();
-        IconManager.Instance.CacheOtherIcons();
-        IconManager.Instance.CacheInterfaceIcons();
+        Step("NpcDecoEffectsTable", () => decoEffects.Initialize());
+        Step("NpcgrpTable", () => Table(_npcGrps, NpcgrpTable.Instance).Initialize(decoEffects));
+        Step("QuestNameTable", () => Table(_questNames, QuestNameTable.Instance).Initialize());
+        Step("RecipeTable", () => Table(_recipes, RecipeTable.Instance).Initialize());
+        Step("NpcNameTable", () => Table(_npcNames, NpcNameTable.Instance).Initialize());
+        Step("ActionNameTable", () => Table(_actionNames, ActionNameTable.Instance).Initialize());
+        Step("AnimLeghtTable", () => Table(_animLengths, AnimLeghtTable.Instance).Initialize());
+        Step("SysStringTable", () => Table(_sysStrings, SysStringTable.Instance).Initialize());
+        Step("SkillNameTable", () => Table(_skillNames, SkillNameTable.Instance).Initialize());
+        Step("SkillgrpTable", () => Table(_skillGrps, SkillgrpTable.Instance).Initialize());
+        Step("MobSkillAnimgrpTable", () => Table(_mobSkillAnimGrps, MobSkillAnimgrpTable.Instance).Initialize());
+        Step("AnimTweenTable", () => Table(_animTweens, AnimTweenTable.Instance).Initialize());
+        Step("PawnAnimDataTable", () => Table(_pawnAnimData, PawnAnimDataTable.Instance).Initialize());
+        Step("EnterEventTable", () => Table(_enterEvents, EnterEventTable.Instance).Initialize());
+        Step("ModelTable", () => Table(_models, ModelTable.Instance).Initialize());
+        Step("LogongrpTable", () => Table(_logonGrps, LogongrpTable.Instance).Initialize());
+        Step("SystemMessageTable", () => Table(_systemMessages, SystemMessageTable.Instance).Initialize());
+        Step("IconManager.Initialize", () => IconManager.Instance.Initialize());
+        Step("IconManager.CacheIcons", () => IconManager.Instance.CacheIcons());
+        Step("IconManager.CacheOtherIcons", () => IconManager.Instance.CacheOtherIcons());
+        Step("IconManager.CacheInterfaceIcons", () => IconManager.Instance.CacheInterfaceIcons());
     }
 
     public void LogIn() {
