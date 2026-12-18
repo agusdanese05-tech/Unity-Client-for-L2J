@@ -61,6 +61,14 @@ public class SceneLoader : MonoBehaviour
         yield return LoadSceneAdditiveIfNeeded(_lobbyScene);
         Manager.OnGameLaunched();
         yield return PreloadGameScene();
+
+        // La carga inicial del menú ya terminó: mostrar el login.
+        if (IncomingPacketActions.LoginUi != null)
+        {
+            IncomingPacketActions.LoginUi.StopLoading();
+            IncomingPacketActions.LoginUi.ShowLoginWindow();
+            Debug.LogError("[STARTUP] Carga inicial terminada: formulario Login mostrado.");
+        }
     }
 
     private IEnumerator PreloadGameScene()

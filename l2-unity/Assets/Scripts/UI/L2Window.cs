@@ -85,8 +85,15 @@ public abstract class L2Window : MonoBehaviour
     {
         if (_windowTemplate == null)
         {
+            LoadAssets();
+        }
+
+        if (_windowTemplate == null)
+        {
+            Debug.LogError("[UI] No se pudo cargar la plantilla de ventana: " + GetType().Name);
             return;
         }
+
         StartCoroutine(BuildWindow(root));
     }
 
